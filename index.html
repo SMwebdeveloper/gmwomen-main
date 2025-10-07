@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embrylife</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <script src="./js/main.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- UIS -->
+  <script type="text/javascript" async
+    src="https://app.comagic.ru/static/cs.min.js?sk=SoczLQUk00hPytLNOxp2tcNR_9TN5EGA"></script>
+  <!-- UIS -->
+  <script>
+    let dataNewForm = null;
+
+    let clickHandler = function (e) {
+      if (!e.isTrusted) {
+        return;
+      }
+      form = e.target.closest("form");
+      if (form) {
+        let fieldName = form.querySelector('input[type="text"]');
+        let fieldPhone = form.querySelector('input[type="number"]');
+        let fieldMes = form.querySelector("textarea");
+        dataNewForm = {
+          name: fieldName.value,
+          phone: fieldPhone.value,
+          message: fieldMes.value,
+        };
+
+        if (
+          window.Comagic &&
+          typeof window.Comagic.addOfflineRequest === "function"
+        ) {
+          var c = Comagic.getCredentials();
+          if (isNaN(c.hit_id) && c.hit_id == 0) return;
+          Comagic.addOfflineRequest(dataNewForm, function (resp) {
+            console.log(dataNewForm);
+          });
+        }
+      }
+
+      if (!form) {
+        return;
+      }
+    };
+
+    document.addEventListener("submit", clickHandler);
+
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] =
+        m[i] ||
+        function () {
+          (m[i].a = m[i].a || []).push(arguments);
+        };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) {
+          return;
+        }
+      }
+      ((k = e.createElement(t)),
+        (a = e.getElementsByTagName(t)[0]),
+        (k.async = 1),
+        (k.src = r),
+        a.parentNode.insertBefore(k, a));
+    })(
+      window,
+      document,
+      "script",
+      "https://mc.yandex.ru/metrika/tag.js?id=103424570",
+      "ym"
+    );
+
+    ym(103424570, "init", {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: "dataLayer",
+      accurateTrackBounce: true,
+      trackLinks: true,
+    });
+  </script>
+  <noscript>
+    <div>
+      <img src="https://mc.yandex.ru/watch/103424570" style="position: absolute; left: -9999px" alt="" />
+    </div>
+  </noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+
+<body>
+  <div class="head">
+    <header class="top-bar">
+      <div class="container">
+        <div class="contact-info">
+          <span style="display: flex; align-items: center; gap: 6px"><img src="./images/location.png" height="21"
+              width="18" alt="" />
+            СПб, ул.Садовая, дом 35</span>
+          <a href="tel:+78123270001" class="header1">+7 (812) 327-00-01</a>
+          <span class="header2">Ежедневно с 09:00 до 21:00</span>
+          <button style="width: 100%; max-width: 196px; padding: 5px" class="btn register-modal-open">
+            <span class="btn-text" style="font-size: 16px">Запись на приём</span>
+            <img height="30" width="43" src="./images/gray-right-arrow.png" alt="" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <div class="container nav-content">
+        <a href="#" class="logo-mob">
+          <img src="./images/logo.svg" alt="Embrylife" height="40" width="150" />
+        </a>
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#operations">Малоинвазивные операции</a></li>
+          <li><a href="#why-us">Почему мы</a></li>
+          <li><a href="#doctor">О враче</a></li>
+          <li>
+            <a href="/" class="logo logo-link">
+              <img src="./images/logo.svg" alt="Embrylife" height="40" />
+            </a>
+          </li>
+          <li><a href="#steps">Как проходит лечение</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+        <ul class="nav-links-mob" id="nav-menu-mob">
+          <div class="mob-logo">
+            <span class="logo">
+              <img class="mob-logo-img" src="./images/logo.svg" alt="Embrylife" height="40" />
+            </span>
+            <p id="close">X</p>
+          </div>
+          <li><a href="#operations">Малоинвазивные операции</a></li>
+          <li><a href="#why-us">Почему мы</a></li>
+          <li><a href="#doctor">О враче</a></li>
+          <li><a href="#steps">Как проходит лечение</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+          <span class="mob-phone">+7 (812) 385-69-49</span>
+          <span class="mob-time">Ежедневно с 09:00 до 21:00</span>
+        </ul>
+        <button class="burger" id="burger-btn" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="main-content container">
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="title">Верните себе мужскую силу и уверенность!</p>
+        <p>
+          Лечение без боли и длительной реабилитации — записывайтесь на
+          консультацию уже сегодня
+        </p>
+        <div class="hero-bottom">
+          <hr />
+          <button style="
+                margin-left: auto;
+                display: flex;
+                padding: 5px;
+                margin-top: 20px;
+              " class="btn right-button register-modal-open">
+            <span class="right-button-text btn-text">Запись на приём</span>
+            <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-block container" id="operations">
+      <div class="info-image">
+        <img src="./images/reception.png" alt="reception" />
+      </div>
+      <div class="info-text">
+        <p>
+          Малоинвазивные операции в Embrylife — это безопасные и эффективные
+          методики лечения заболеваний мочеполовой системы с минимальным
+          вмешательством и коротким восстановительным периодом. <br />
+          Мы используем лучшие современные технологии, чтобы вернуть вам
+          здоровье без лишнего стресса.
+        </p>
+        <hr style="margin-top: auto; margin-bottom: 37px" />
+        <button style="margin-left: auto" class="btn btn-white register-modal-open right-button right-button-white">
+          <span style="color: white" class="right-button-text btn-text-white">Запись на приём</span>
+          <img height="34" width="54" src="./images/right-button-white.png" alt="" />
+        </button>
+      </div>
+    </section>
+    <section class="problems container">
+      <h2>Какие проблемы можно решить?</h2>
+      <div class="problem-list">
+        <div class="problem-item">
+          <img width="58" height="58" src="./images/check-icon.png" alt="" />
+          <p>Лечение эректильной дисфункции</p>
+        </div>
+        <div class="problem-item">
+          <img width="58" height="58" src="./images/check-icon.png" alt="" />
+          <p>Хронический простатит</p>
+        </div>
+        <div class="problem-item">
+          <img width="58" height="58" src="./images/check-icon.png" alt="" />
+          <p>Варикоцеле/гидроцеле</p>
+        </div>
+        <div class="problem-item">
+          <img width="58" height="58" src="./images/check-icon.png" alt="" />
+          <p>Андрогенодефицит (мужской климакс)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="expert container" id="doctor">
+      <h2>Ваш эксперт в решении проблем мужского здоровья</h2>
+      <div class="expert-content">
+        <div class="expert-text">
+          <h3>Врач-уролог-андролог, к.м.н. <br />Алексеев Михаил Юрьевич</h3>
+          <p>
+            Кандидат медицинских наук, врач – уролог-андролог. Признанный
+            эксперт с более чем 20-летним стажем. Его опыт охватывает широкий
+            спектр урологических и андрологических проблем, включая сложные
+            случаи эректильной дисфункции. Использует современные протоколы
+            для точного выявления причин и подбора оптимальной терапии
+            (медикаментозной, аппаратной, хирургической при необходимости).
+            Виртуозно владеет микрохирургическими техниками, выполняет
+            пластику уздечки полового члена, обрезание крайней плоти.
+          </p>
+        </div>
+        <div class="expert-video">
+          <img src="./images/doctor.png" alt="Dr. Mikhail Alekseev" />
+          <div style="display: none" class="play-button" id="open-video-modal">
+            ▶
+          </div>
+        </div>
+      </div>
+      <div class="modal-overlay" id="video-modal" style="display: none">
+        <div class="modal-content">
+          <button class="modal-close" id="close-video-modal">&times;</button>
+          <div class="modal-video">
+            <iframe id="youtube-frame" width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="YouTube video player" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps container" id="steps">
+      <img class="step-line" src="./images/line.png" alt="" />
+      <h2>Чего ожидать от первого приёма?</h2>
+      <p class="step-sub">Embrilife</p>
+      <div class="steps-timeline">
+        <div class="step">
+          <div class="circle">01</div>
+          <h4>Полная конфиденциальность.</h4>
+          <p>Ваша проблема остаётся строго между вами и врачом.</p>
+          <span class="step-button register-modal-open">Записаться</span>
+        </div>
+        <div class="step">
+          <div class="circle">02</div>
+          <h4>Комфортная и доверительная атмосфера.</h4>
+          <p>Вы сможете без стеснения задать все интересующие вас вопросы</p>
+        </div>
+        <div class="step">
+          <div class="circle">03</div>
+          <h4>Тщательная диагностика.</h4>
+          <p>
+            Врач проведёт детальный осмотр и назначит необходимые анализы.
+          </p>
+        </div>
+        <div class="step">
+          <div class="circle">04</div>
+          <h4>Все необходимые анализы и исследования на месте.</h4>
+          <p>
+            Современная лаборатория и диагностика на месте — быстро и удобно.
+          </p>
+        </div>
+        <div class="step">
+          <div class="circle">05</div>
+          <h4>Предварительный диагноз и план.</h4>
+          <p>
+            Вы получите понятный план и рекомендации на основе диагностики.
+          </p>
+        </div>
+        <div class="step">
+          <div class="circle">06</div>
+          <h4>Комплексный подход.</h4>
+          <p>
+            Включает медикаментозное, физиотерапевтическое и хирургическое
+            лечение.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="reviews container" id="reviews">
+      <h2>Отзывы</h2>
+      <div class="swiper reviews-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="review-card">
+              <p>
+                Я обращалась в клинику к Алексееву М.Ю. в 2020 году. Михаил
+                Юрьевич внимательно выслушивает мои жалобы, изучает мои
+                анализы, четко и логично подбирает схему лечения, и на первой
+                же неделе принес положительный результат. Огромное спасибо!
+              </p>
+              <button style="margin-left: auto" class="btn right-button register-modal-open">
+                <span class="right-button-text btn-text">Запись на приём</span>
+                <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+              </button>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="review-card">
+              <p>
+                Всё прошло отлично! Операция варикоцеле прошла успешно,
+                тестостерон вернулся! У него на счету более 400 подобных
+                операций! Отношение у него как к пациентам, так и коллегам —
+                на высоте.
+              </p>
+              <button style="margin-left: auto" class="btn right-button register-modal-open">
+                <span class="right-button-text btn-text">Запись на приём</span>
+                <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+              </button>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="review-card">
+              <p>
+                Долго тянул с походом к врачу из-за проблем с эрекцией. Стыдно
+                было. Но Михаил Юрьевич сразу расположил к себе. Не давил,
+                объяснил все по делу, нашел причину (оказалось, с сосудами
+                беда). Сделал операцию, прошло уже полгода — все работает как
+                надо! Спасибо огромное, доктор. Теперь знаю, куда обращаться,
+                если что. И друзьям своим, кто стесняется, советую.
+              </p>
+              <button style="margin-left: auto" class="btn right-button register-modal-open">
+                <span class="right-button-text btn-text">Запись на приём</span>
+                <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+              </button>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="review-card">
+              <p>
+                Пришел к Михаилу Юрьевичу с двумя проблемами: и эрекция
+                подводила, и уздечка короткая, дискомфорт был. Думал, придется
+                долго лечиться. Но он осмотрел, изучил анализы и предложил
+                план: сначала операция на уздечку, а потом уже разбирались с
+                сосудистой причиной ЭД. Очень понравилось, что говорит честно,
+                что поможет, а что нет. Результатом доволен на все сто.
+                Спасибо!
+              </p>
+              <button style="margin-left: auto" class="btn right-button register-modal-open">
+                <span class="right-button-text btn-text">Запись на приём</span>
+                <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+              </button>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="review-card">
+              <p>
+                Обнаружили варикоцеле, да еще и эрекция стала хуже. Испугался,
+                что одно с другим связано. Попал к Алексееву М.Ю. по
+                рекомендации. Он подтвердил, что варикоцеле может влиять.
+                Предложил микрохирургию. Объяснил все плюсы: и малый разрез, и
+                восстановление быстрое. Сделал операцию — все прошло гладко. И
+                варикоцеле ушло, и, что главное для меня, эрекция
+                нормализовалась! Очень благодарен Михаилу Юрьевичу за
+                профессионализм и человеческое отношение. Врач, которому можно
+                довериться.
+              </p>
+              <button style="margin-left: auto" class="btn right-button register-modal-open">
+                <span class="right-button-text btn-text">Запись на приём</span>
+                <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+              </button>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="review-card">
+              <p>
+                С женой не могли зачать ребенка. Оказалось, у меня азооспермия
+                — сперматозоидов в эякуляте нет. Это был шок. Нам посоветовали
+                Михаила Юрьевича как опытного специалиста. Он очень подробно
+                все рассказал, успокоил, что шансы есть. Операция прошла
+                успешно, материал получили! Сейчас проходим ЭКО. Огромное
+                спасибо доктору Алексееву! Не только за руки золотые, но и за
+                то, как он поддержал в такой непростой момент. Настоящий профи
+                и чуткий человек!!!
+              </p>
+              <button style="margin-left: auto" class="btn right-button register-modal-open">
+                <span class="right-button-text btn-text">Запись на приём</span>
+                <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+              </button>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="review-card">
+              <p>
+                Решился на обрезание, циркумцизио, по совету Михаила Юрьевича
+                из-за частых воспалений. Боялся, конечно, но он все объяснил:
+                и как будет, и как ухаживать. Сделал все аккуратно, шов почти
+                не видно. Зажило быстро. А главное — после этого ушли те самые
+                проблемы, и, как ни странно, даже эрекция стала увереннее.
+                Наверное, потому что дискомфорта нет. Теперь знаю, что если
+                вдруг какие мужские проблемы (тьфу-тьфу), только к нему. Врач
+                с большой буквы. Спасибо, Михаил Юрьевич!
+              </p>
+              <button style="margin-left: auto" class="btn right-button register-modal-open">
+                <span class="right-button-text btn-text">Запись на приём</span>
+                <img height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="custom-swiper-nav">
+          <button class="swiper-button-prev" style="background: none; border: none">
+            <img style="transform: rotate(180deg)" src="./images/slider-right.png" alt="prev" height="34" width="54" />
+          </button>
+          <button class="swiper-button-next" style="background: none; border: none">
+            <img src="./images/slider-right.png" alt="next" height="34" width="54" />
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="cta-banner container">
+      <div class="cta-content">
+        <h3>
+          Не ждите, пока «само пройдет» или появятся более серьезные симптомы.
+        </h3>
+        <p>
+          Пройдите диагностику у опытного уролога-андролога и узнайте истинную
+          причину вашей проблемы
+        </p>
+        <a href="#" class="btn cta-btn">Действуйте сейчас — ради своего здоровья и будущего</a>
+      </div>
+    </section>
+
+    <section class="price-block container">
+      <div class="price-image">
+        <div class="price-info">
+          <div class="price-one">
+            <h3 class="price-title">
+              Инвестиция в ваше мужское здоровье и уверенность
+            </h3>
+            <span class="price">4000 ₽</span>
+          </div>
+          <hr class="price-hr" />
+          <div class="price-two">
+            <div class="subtext">
+              Первичная консультация уролога-андролога Алексеева М.Ю.
+            </div>
+            <button style="padding-top: 5px; padding-bottom: 5px" class="btn right-button register-modal-open">
+              <span class="right-button-text btn-text">Запись на приём</span>
+              <img style="width: 54px" height="34" width="54" src="./images/gray-right-arrow.png" alt="" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-choose container" id="why-us">
+      <h2>Почему пациенты выбирают EmbryLife?</h2>
+      <p class="subtitle">Наши цифры говорят сами за себя</p>
+      <div style="display: flex; gap: 15px" class="why-con">
+        <div class="why-content">
+          <div class="why-facts">
+            <div class="fact">
+              <p class="fact-title">Более 4000</p>
+              <p>пациентов в год доверяют нам свое здоровье</p>
+            </div>
+            <div class="fact">
+              <p class="fact-title">Более 85–90% успеха</p>
+              <p>
+                в лечении эректильной дисфункции при своевременном обращении
+                (в зависимости от причины)
+              </p>
+            </div>
+            <div class="fact">
+              <p class="fact-title">15+ лет</p>
+              <p>успешной работы клиники</p>
+            </div>
+            <div class="fact">
+              <p class="fact-title">100%</p>
+              <p>конфиденциальность гарантирована</p>
+            </div>
+          </div>
+          <div class="fact">
+            <p class="fact-title">У нас можно пройти полный цикл:</p>
+            <p style="margin-bottom: 20px">
+              У нас можно пройти полный цикл: от консультации и анализов до
+              сложной микрохирургии и реабилитации.
+            </p>
+            <p>
+              В EmbryLife вы платите за экспертизу, современные технологии,
+              комфорт и гарантированный результат, который вернет вам радость
+              жизни
+            </p>
+          </div>
+        </div>
+        <div class="why-image">
+          <img src="./images/lab-device.png" alt="Medical Device" />
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="final-content">
+        <h3>
+          Не откладывайте свою жизнь на потом<br />Сделайте первый шаг к
+          решению проблемы сегодня
+        </h3>
+        <a href="#" class="btn light final-cta-btn register-modal-open">Записаться на консультацию</a>
+      </div>
+    </section>
+    <section class="expert-section">
+      <div class="expert-left">
+        <h2>EmbryLife: эксперты в мужском здоровье с 2010 года</h2>
+        <ul class="expert-list">
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>15+ лет успешной работы и безупречной репутации</p>
+          </li>
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>
+              Комплексный подход: от точной диагностики до эффективного
+              лечения и реабилитации
+            </p>
+          </li>
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>
+              Экспертный уровень: врачи высшей категории, кандидаты и доктора
+              наук, владеющие самыми современными методиками
+            </p>
+          </li>
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>
+              Передовое оснащение: собственная лаборатория, новейшее
+              диагностическое и операционное оборудование экспертного класса
+            </p>
+          </li>
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>
+              Индивидуальность: персонализированные программы лечения,
+              учитывающие все особенности вашего здоровья и образа жизни
+            </p>
+          </li>
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>
+              Забота на каждом этапе: сопровождаем вас от первого звонка до
+              полного выздоровления
+            </p>
+          </li>
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>
+              Комфорт и безопасность: уютный стационар, доброжелательный
+              персонал, абсолютная конфиденциальность
+            </p>
+          </li>
+          <li>
+            <img src="./images/check-gray.png" alt="" />
+            <p>Более 4000 благодарных пациентов ежегодно</p>
+          </li>
+        </ul>
+      </div>
+      <div class="expert-right">
+        <img class="expert-img" src="./images/doctor-2.png" alt="" />
+        <div class="expert-right-el">
+          <h3>Доверьтесь профессионалам EmbryLife</h3>
+          <p>
+            Мы поможем вам вернуть самое важное — уверенность в себе <br />
+            и радость полноценной жизни
+          </p>
+          <hr style="margin-top: 34px; margin-bottom: 17px" />
+          <button style="margin-left: auto" class="btn btn-white right-button right-button-white register-modal-open">
+            <span style="color: white" class="right-button-text btn-text-white">Запись на приём</span>
+            <img style="width: 54px" height="34" width="54" src="./images/right-button-white.png" alt="" />
+          </button>
+        </div>
+      </div>
+    </section>
+    <div style="display: none" id="register-modal" class="modal-overlay">
+      <div class="modal">
+        <button class="modal-close" id="modal-close">×</button>
+        <h2 class="modal-title">Записаться на прием</h2>
+        <p class="modal-subtitle">В ближайшее время мы свяжемся с вами</p>
+
+        <div class="thank-you-message" style="text-align: center; display: none; padding: 20px">
+          <p style="font-size: 18px; color: green">
+            Спасибо! Мы изучаем вашу заявку.
+          </p>
+        </div>
+
+        <form class="modal-form">
+          <input type="text" placeholder="Ваше Ф.И.O*" />
+          <span class="input-error"></span>
+          <input type="number" placeholder="Номер телефона*" />
+          <span class="input-error"></span>
+          <textarea placeholder="Комментарий"></textarea>
+          <button type="submit" class="submit-button">Отправить</button>
+        </form>
+
+        <p class="modal-policy">
+          Нажимая на кнопку, Вы даете согласие на
+          <span class="link">обработку своих персональных данных</span> и
+          соглашаетесь с
+          <span class="link">политикой конфиденциальности</span>
+        </p>
+      </div>
+    </div>
+    <div style="display: none; align-items: center; justify-content: center" id="message-modal" class="modal-overlay">
+      min-height: 300px;
+      <div style="
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          " class="modal">
+        <button class="modal-close" id="message-modal-close">×</button>
+
+        <p style="font-size: 18px; color: green">Спасибо за обращение!</p>
+      </div>
+    </div>
+    <section id="contacts" class="contacts-section">
+      <h1 class="section-title">Контакты</h1>
+
+      <div class="contacts-container">
+        <div class="contact-box">
+          <div class="contact-item">
+            <img src="./images/location.png" alt="location icon" />
+            <p>
+              <strong>Главный вход:</strong> СПб, ул.Садовая, дом 35 (холдинг
+              Grandmed)
+            </p>
+          </div>
+
+          <div class="contact-item">
+            <img src="./images/phone-icon.svg" width="20" height="20" alt="phone icon" />
+            <p>
+              <a href="tel:+78123856949"><strong>+7 (812) 385-69-49</strong></a><br />
+              Ежедневно с 09:00 до 21:00
+            </p>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            src="https://yandex.uz/map-widget/v1/?ll=30.320216%2C59.928010&mode=whatshere&whatshere[point]=30.320234%2C59.927996&whatshere[zoom]=17&z=17&scroll=false"
+            width="100%" height="537" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="#">
+      <img src="./images/logo.svg" height="72" width="376" alt="logo" class="footer-logo" />
+    </a>
+
+    <ul class="footer-nav">
+      <li><a href="#operations">Малоинвазивные операции</a></li>
+      <li><a href="#why-us">Почему мы</a></li>
+      <li><a href="#doctor">О враче</a></li>
+      <li><a href="#steps">Как проходит лечение</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <div class="footer-middle" style="display: flex; align-items: center; gap: 20px">
+      <div class="footer-contact-button btn register-modal-open">
+        <span class="btn-text">Запись на прием</span>
+        <img src="./images/gray-right-arrow.png" alt="arrow" width="54" height="34" />
+      </div>
+
+      <div style="width: 100%; max-width: 600px" class="footer-social-link">
+        <span style="width: 100%">Написать в Whatsapp</span>
+        <img src="./images/whatsap.png" alt="whatsapp" width="34" height="34" />
+      </div>
+    </div>
+
+    <div class="footer-addresses">
+      <div>
+        <h5>Главный вход:</h5>
+        <p>СПб, ул.Садовая, дом 35 <br />(холдинг Grandmed)</p>
+      </div>
+      <div>
+        <a href="tel:+78123270001">+7 (812) 327-00-01</a>
+        <p>Ежедневно с 09:00 до 21:00</p>
+      </div>
+    </div>
+  </footer>
+  <!-- SLider -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    new Swiper(".reviews-swiper", {
+      loop: true,
+      spaceBetween: 30,
+      slidesPerView: 1,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      // pagination olib tashlandi
+      breakpoints: {
+        768: {
+          slidesPerView: 2,
+        },
+        1024: {
+          slidesPerView: 2,
+        },
+      },
+    });
+  </script>
+</body>
+
+</html>
